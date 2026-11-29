@@ -5,7 +5,6 @@ services:
     dockerfilePath: ./eureka-server/Dockerfile
     dockerContext: ./eureka-server
     plan: starter
-    healthCheckPath: /actuator/health
 
   - type: pserv
     name: pulsefit-auth
@@ -13,7 +12,6 @@ services:
     dockerfilePath: ./auth-service/Dockerfile
     dockerContext: ./auth-service
     plan: starter
-    healthCheckPath: /actuator/health
     envVars: &backendEnv
       - key: DB_HOST
         fromDatabase:
@@ -35,8 +33,7 @@ services:
         fromDatabase:
           name: pulsefit-db
           property: password
-      - key: JWT_SECRET
-        fromGroup: pulsefit-secrets
+      - fromGroup: pulsefit-secrets
       - key: EUREKA_URL
         value: http://pulsefit-eureka:8761/eureka/
 
@@ -46,7 +43,6 @@ services:
     dockerfilePath: ./member-service/Dockerfile
     dockerContext: ./member-service
     plan: starter
-    healthCheckPath: /actuator/health
     envVars: *backendEnv
 
   - type: pserv
@@ -55,7 +51,6 @@ services:
     dockerfilePath: ./subscription-service/Dockerfile
     dockerContext: ./subscription-service
     plan: starter
-    healthCheckPath: /actuator/health
     envVars: *backendEnv
 
   - type: pserv
@@ -64,7 +59,6 @@ services:
     dockerfilePath: ./attendance-service/Dockerfile
     dockerContext: ./attendance-service
     plan: starter
-    healthCheckPath: /actuator/health
     envVars: *backendEnv
 
   - type: pserv
@@ -73,12 +67,10 @@ services:
     dockerfilePath: ./api-gateway/Dockerfile
     dockerContext: ./api-gateway
     plan: starter
-    healthCheckPath: /actuator/health
     envVars:
       - key: PORT
         value: "10000"
-      - key: JWT_SECRET
-        fromGroup: pulsefit-secrets
+      - fromGroup: pulsefit-secrets
       - key: EUREKA_URL
         value: http://pulsefit-eureka:8761/eureka/
 
