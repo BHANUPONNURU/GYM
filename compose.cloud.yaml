@@ -1,0 +1,31 @@
+services:
+  postgres:
+    profiles: ["local-db"]
+
+  auth-service:
+    environment:
+      DB_URL: jdbc:postgresql://${RDS_ENDPOINT:?RDS_ENDPOINT must be set}/${DB_NAME:-fitness_platform_db}
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+
+  member-service:
+    environment:
+      DB_URL: jdbc:postgresql://${RDS_ENDPOINT:?RDS_ENDPOINT must be set}/${DB_NAME:-fitness_platform_db}
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+
+  subscription-service:
+    environment:
+      DB_URL: jdbc:postgresql://${RDS_ENDPOINT:?RDS_ENDPOINT must be set}/${DB_NAME:-fitness_platform_db}
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+
+  attendance-service:
+    environment:
+      DB_URL: jdbc:postgresql://${RDS_ENDPOINT:?RDS_ENDPOINT must be set}/${DB_NAME:-fitness_platform_db}
+    depends_on:
+      eureka-server:
+        condition: service_healthy

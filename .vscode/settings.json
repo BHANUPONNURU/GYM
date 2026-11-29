@@ -1,0 +1,8 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.import.maven.enabled": true,
+    "java.import.gradle.enabled": false,
+    "java.autobuild.enabled": true,
+    "java.configuration.detectJdksAtStart": true,
+    "java.compile.nullAnalysis.mode": "automatic"
+}

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+export AWS_DEFAULT_REGION='${aws_region}'
+apt-get update
+apt-get install -y ca-certificates curl git jq awscli docker.io docker-compose-v2
+systemctl enable --now docker
+
+install -d -m 0750 /opt/pulsefit
+secret_json="$(aws secretsmanager get-secret-value --secret-id '${secret_arn}' --query SecretString --output text)"
+
+cat > /opt/pulsefit/.env <<ENV
+DB_USERNAME=$(printf '%s' "$secret_json" | jq -r '.db_username')
+DB_PASSWORD=$(printf '%s' "$secret_json" | jq -r '.db_password')
+DB_NAME=$(printf '%s' "$secret_json" | jq -r '.db_name')
+JWT_SECRET=$(printf '%s' "$secret_json" | jq -r '.jwt_secret')
+RDS_ENDPOINT=${rds_endpoint}
+API_PORT=8000
+FRONTEND_PORT=3000
+ENV
+chmod 0600 /opt/pulsefit/.env
+
+if [ -n '${repository_url}' ]; then
+  rm -rf /opt/pulsefit/app
+  git clone --branch '${repository_branch}' '${repository_url}' /opt/pulsefit/app
+else
+  echo 'repository_url is empty; upload the repository to /opt/pulsefit/app before starting Compose.'
+  exit 0
+fi
+
+cd /opt/pulsefit/app
+docker compose -f compose.yaml -f compose.cloud.yaml up -d --build

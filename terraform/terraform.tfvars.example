@@ -1,0 +1,14 @@
+aws_region     = "us-east-1"
+project_name   = "pulsefit"
+environment    = "prod"
+admin_cidr     = "203.0.113.10/32"
+key_name       = "replace-with-existing-ec2-key-pair"
+repository_url = "https://github.com/your-account/your-pulsefit-repository.git"
+
+db_name     = "fitness_platform_db"
+db_username = "pulsefit"
+db_password = "replace-with-a-strong-database-password"
+jwt_secret  = "replace-with-a-random-secret-at-least-32-characters-long"
+
+deletion_protection = true
+skip_final_snapshot = false

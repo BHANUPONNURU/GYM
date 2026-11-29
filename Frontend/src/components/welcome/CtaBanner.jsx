@@ -1,0 +1,3 @@
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+export default function CtaBanner({ authenticated }) { const destination = authenticated ? '/dashboard' : '/login'; return <section className="wl-cta" aria-labelledby="cta-title"><div className="wl-container wl-cta-inner"><div><span className="wl-eyebrow">READY WHEN YOU ARE</span><h2 id="cta-title">Ready to modernize your club?</h2><p>Bring your team, members, and facilities into one confident rhythm.</p></div><Link className="wl-button wl-button-light" to={destination}>{authenticated ? 'Go to dashboard' : 'Sign in to dashboard'} <ArrowRight size={16} /></Link></div></section> }

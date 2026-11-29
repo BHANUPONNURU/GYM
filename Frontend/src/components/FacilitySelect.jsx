@@ -1,0 +1,1 @@
+export default function FacilitySelect({ value = 'Main facility', onChange }) { return <select className="select facility-select" value={value} onChange={(e) => onChange?.(e.target.value)}><option>Main facility</option><option>Downtown studio</option></select> }

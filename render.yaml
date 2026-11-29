@@ -1,0 +1,106 @@
+services:
+  - type: pserv
+    name: pulsefit-eureka
+    runtime: docker
+    dockerfilePath: ./eureka-server/Dockerfile
+    dockerContext: ./eureka-server
+    plan: starter
+    healthCheckPath: /actuator/health
+
+  - type: pserv
+    name: pulsefit-auth
+    runtime: docker
+    dockerfilePath: ./auth-service/Dockerfile
+    dockerContext: ./auth-service
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars: &backendEnv
+      - key: DB_HOST
+        fromDatabase:
+          name: pulsefit-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: pulsefit-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: pulsefit-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: pulsefit-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: pulsefit-db
+          property: password
+      - key: JWT_SECRET
+        fromGroup: pulsefit-secrets
+      - key: EUREKA_URL
+        value: http://pulsefit-eureka:8761/eureka/
+
+  - type: pserv
+    name: pulsefit-members
+    runtime: docker
+    dockerfilePath: ./member-service/Dockerfile
+    dockerContext: ./member-service
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars: *backendEnv
+
+  - type: pserv
+    name: pulsefit-subscriptions
+    runtime: docker
+    dockerfilePath: ./subscription-service/Dockerfile
+    dockerContext: ./subscription-service
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars: *backendEnv
+
+  - type: pserv
+    name: pulsefit-attendance
+    runtime: docker
+    dockerfilePath: ./attendance-service/Dockerfile
+    dockerContext: ./attendance-service
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars: *backendEnv
+
+  - type: pserv
+    name: pulsefit-gateway
+    runtime: docker
+    dockerfilePath: ./api-gateway/Dockerfile
+    dockerContext: ./api-gateway
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: JWT_SECRET
+        fromGroup: pulsefit-secrets
+      - key: EUREKA_URL
+        value: http://pulsefit-eureka:8761/eureka/
+
+  - type: web
+    name: pulsefit-frontend
+    runtime: docker
+    dockerfilePath: ./Frontend/Dockerfile
+    dockerContext: ./Frontend
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: API_GATEWAY_URL
+        value: http://pulsefit-gateway:10000
+
+databases:
+  - name: pulsefit-db
+    plan: basic-256mb
+    databaseName: fitness_platform_db
+    user: pulsefit
+
+envVarGroups:
+  - name: pulsefit-secrets
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true

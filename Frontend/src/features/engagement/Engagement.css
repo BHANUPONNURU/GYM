@@ -1,0 +1,20 @@
+.engagement-chart-panel { margin-bottom: 24px; }
+.engagement-chart-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.engagement-chart { min-width: 0; padding: 16px; border: 1px solid var(--line-light); border-radius: var(--radius-md); background: #fbfdff; }
+.engagement-chart h3 { margin: 0 0 18px; color: var(--text-main); font-size: 13px; }
+.engagement-bars { height: 170px; display: flex; align-items: end; justify-content: space-around; gap: 8px; padding: 0 4px 22px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0, transparent 40px, #f1f5f9 41px); }
+.engagement-bar-group { height: 100%; flex: 1; display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: end; gap: 4px; }
+.engagement-bar-group strong { min-height: 14px; color: var(--muted); font-size: 10px; }
+.engagement-bar { width: min(24px, 70%); height: 120px; display: flex; align-items: end; border-radius: 5px 5px 0 0; background: #e0e7ff; overflow: hidden; }
+.engagement-bar span { display: block; width: 100%; min-height: 2px; border-radius: 5px 5px 0 0; background: var(--primary); }
+.engagement-bar.teal { background: #ccfbf1; }.engagement-bar.teal span { background: #0f766e; }
+.engagement-bar.orange { background: #fef3c7; }.engagement-bar.orange span { background: #d97706; }
+.engagement-bar-group small { position: absolute; transform: translateY(20px); color: var(--muted); font-size: 10px; white-space: nowrap; }
+.engagement-muted { color: var(--muted); font-size: 11.5px; }
+.engagement-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.engagement-check { color: var(--muted); font-size: 12px; white-space: nowrap; }.engagement-check input { accent-color: var(--primary); }
+.engagement-table { min-width: 780px; }.engagement-empty { margin: 0; padding: 18px 0 0; color: var(--muted); font-size: 13px; }
+.renewal-panel { margin-bottom: 24px; }.engagement-renewal-form { display: grid; grid-template-columns: 1.1fr 1.1fr 1.1fr auto auto; align-items: end; gap: 14px; }
+.renewal-current { min-height: 42px; display: grid; align-content: center; gap: 2px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: #f8fafc; }.renewal-current span, .renewal-current small { color: var(--muted); font-size: 10px; }.renewal-current strong { color: var(--text-main); font-size: 12px; }.renewal-plan-detail { min-height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--muted); font-size: 12px; white-space: nowrap; }.renewal-plan-detail svg { color: var(--primary); }.renewal-plan-detail strong { color: var(--text-main); }
+@media (max-width: 1080px) { .engagement-chart-grid { grid-template-columns: 1fr; }.engagement-renewal-form { grid-template-columns: 1fr 1fr; }.engagement-renewal-form > button { min-height: 42px; } }
+@media (max-width: 640px) { .engagement-renewal-form { grid-template-columns: 1fr; }.engagement-toolbar { align-items: flex-start; flex-direction: column; } }

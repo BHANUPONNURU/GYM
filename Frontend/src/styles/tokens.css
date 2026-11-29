@@ -1,0 +1,7 @@
+/* Shared design tokens live here so future components can use the same palette. */
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f8f9fc;
+  --success: #25a47b;
+  --warning: #f1a95e;
+}

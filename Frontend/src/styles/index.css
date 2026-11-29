@@ -1,0 +1,6 @@
+/* Shared layout primitives used by the feature pages and app shell. */
+.panel { background: var(--surface); border: 1px solid var(--line-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--radius-md); background: var(--primary); color: white; padding: 10px 15px; font-weight: 700; }
+.primary-button:hover { background: var(--primary-hover); }
+.error-banner, .success-banner { margin: 0 0 16px; border-radius: var(--radius-md); padding: 11px 14px; font-size: 13px; }
+.error-banner { background: var(--danger-bg); color: #b91c1c; }.success-banner { background: var(--success-bg); color: #047857; }
